@@ -191,24 +191,76 @@
 </section>
 
 <section class="login" id="login">
+ <div class="login-box">
     <h2>Student Login</h2>
 
-    <input type="email" placeholder="Enter your Email">
+    <input type="email" id="loginEmail"
+    placeholder="Enter your Email" required>
 
-    <input type="password" placeholder="Enter your Password">
+    <input type="password" id="loginPassword"
+    placeholder="Enter your Password" required>
 
-    <button onclick="alert('Login feature will be activated soon!')">
-        Login
-    </button>
+    <button onclick="studentLogin()">Login</button>
 
-    <p style="margin-top:15px;">
-        New Student? Registration coming soon!
-    </p>
+    <p>New Student?</p>
+    <button onclick="showRegister()">Create Account</button>
+</div>
+
+<div class="login-box" id="registerBox" style="display:none;">
+    <h2>Student Registration</h2>
+
+    <input type="text" id="studentName"
+    placeholder="Enter your Name">
+
+    <input type="email" id="studentEmail"
+    placeholder="Enter your Email">
+
+    <button onclick="registerStudent()">Register</button>
+
+    <button onclick="showLogin()">Back to Login</button>
+</div>
 </section>
 
 <footer>
     <p>© 2026 Skill Nexus AI | Student Skill Ecosystem</p>
 </footer>
+<script>
 
+function showRegister() {
+    document.getElementById("registerBox").style.display = "block";
+}
+
+function showLogin() {
+    document.getElementById("registerBox").style.display = "none";
+}
+
+function registerStudent() {
+
+    let name = document.getElementById("studentName").value;
+    let email = document.getElementById("studentEmail").value;
+
+    if (name === "" || email === "") {
+        alert("Please enter all details!");
+        return;
+    }
+
+    alert("Registration Demo Successful! Welcome " + name);
+}
+
+function studentLogin() {
+
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    if (email === "" || password === "") {
+        alert("Please enter Email and Password!");
+        return;
+    }
+
+    alert("Demo Login Successful!");
+
+}
+
+</script>
 </body>
 </html>
